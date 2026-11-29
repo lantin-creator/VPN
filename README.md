@@ -1,252 +1,101 @@
 # RVPN
 
-**RVPN** is a VPN service web application built with React, TypeScript, Node.js, Express, and PostgreSQL.
+Демонстрационный full-stack сервис продажи VPN-подписок: личный кабинет, баланс, резервирование и оплата подписок, выдача VPN-ключей.
+*Demo full-stack VPN subscription service: auth, balance, reservations, subscriptions, VPN keys.*
 
-The project includes a frontend application, a REST API backend, user authentication, account management, balance operations, and subscription management.
+**Демо:** [frontend](https://lantin-creator.github.io/VPN/) · [API health](https://vpn-y0uv.onrender.com/api/health)
+> Бэкенд на бесплатном тарифе Render «засыпает» — первый запрос может занять до минуты.
 
-## Features
+Платёжная система намеренно демонстрационная (mock): пополнение баланса не подключено к реальному платёжному шлюзу.
 
-### Frontend
-- React 19 and TypeScript
-- Vite development environment
-- React Router navigation
-- User registration and login
-- Protected account page
-- User profile management
-- Subscription plan selection
-- Payment confirmation modal
-- Balance display and demo top-ups
-- API integration with the backend
+![Главная](docs/screenshots/home.png)
+![Личный кабинет](docs/screenshots/account.png)
 
-### Backend
-- Node.js and Express 5
-- TypeScript
-- PostgreSQL database
-- Prisma ORM
-- JWT authentication
-- Password hashing with bcrypt
-- Request validation with Zod
-- User profile management
-- Balance management and transaction history
-- Subscription reservations and confirmation
-- Reservation cancellation and expiration
-- Idempotency protection for balance operations
-- Transactional balance updates
+## Что умеет
 
-## Tech Stack
+- Регистрация и вход (JWT, пароли хэшируются bcrypt), профиль пользователя
+- Баланс и история операций; пополнение с **idempotency-ключом**, чтобы повторный запрос не зачислял деньги дважды
+- Покупка подписки в два шага: **резервирование средств на 15 минут → подтверждение**; отмена резервации, возврат (refund)
+- Тарифы: месяц, 3 месяца, год
+- VPN-ключи с ограничением на количество перегенераций
+- Валидация входных данных (Zod), ограничение размера тела запроса, CORS
 
-| Category | Technologies |
+## Стек
+
+| Слой | Технологии |
 |---|---|
-| Frontend | React 19, TypeScript |
-| Build tool | Vite |
-| Routing | React Router |
-| Backend | Node.js, Express 5 |
-| Database | PostgreSQL |
-| ORM | Prisma 6 |
-| Authentication | JWT, bcrypt |
-| Validation | Zod |
-| Development | ESLint, tsx |
+| Frontend | React 19, TypeScript, Vite, React Router, Context API |
+| Backend | Node.js, Express, TypeScript, Zod, JWT, bcrypt |
+| БД | PostgreSQL, Prisma ORM (миграции в `server/prisma/migrations`) |
+| Деплой | GitHub Pages (frontend), Render (backend), Supabase (PostgreSQL) |
 
-## Project Structure
+## Как устроены деньги
 
-```text
-RVPN/
-├── public/
-├── src/
-│   ├── api/             # API requests
-│   ├── components/      # UI components
-│   ├── context/         # React contexts
-│   ├── hooks/           # Custom hooks
-│   ├── mocks/           # Mock Service Worker
-│   ├── pages/           # Application pages
-│   ├── App.tsx
-│   └── main.tsx
-│
-├── server/
-│   ├── prisma/
-│   │   ├── migrations/
-│   │   └── schema.prisma
-│   └── src/
-│       ├── config/
-│       ├── middleware/
-│       ├── modules/
-│       │   ├── auth/
-│       │   ├── users/
-│       │   ├── balance/
-│       │   └── subscriptions/
-│       └── app.ts
-│
-├── index.html
-├── package.json
-├── vite.config.ts
-└── README.md
-```
+Операции с балансом выполняются в транзакциях БД. Резервация сначала замораживает сумму, подтверждение создаёт подписку и списывает её, отмена или истечение срока освобождают сумму. Это исключает двойное списание и «потерянные» деньги при повторных запросах. Правила тарифов лежат в `server/src/modules/subscriptions/subscription.config.ts`.
 
-## Getting Started
+## Запуск локально
 
-### Prerequisites
-
-Make sure you have installed:
-
-- Node.js 24.x
-- npm
-- PostgreSQL
-- Git
-
-### 1. Clone the repository
+Нужны Node.js 20+ и PostgreSQL 14+ (локальный или облачный, например бесплатный проект на [supabase.com](https://supabase.com)).
 
 ```bash
-git clone https://github.com/lantin-creator/VPN.git
-cd VPN
-```
-
-### 2. Install frontend dependencies
-
-```bash
+# 1. зависимости
 npm install
-```
+npm --prefix server install
 
-### 3. Configure the frontend
+# 2. настройки
+cp server/.env.example server/.env
+cp .env.example .env.local
+# впиши в server/.env строку подключения к своей БД (DIRECT_URL) и JWT_SECRET
 
-Create a `.env` file in the project root:
+# 3. миграции (создадут все таблицы)
+cd server && npx prisma migrate deploy && cd ..
 
-```env
-VITE_API_URL=http://localhost:3000/api
-```
-
-### 4. Install backend dependencies
-
-```bash
-cd server
-npm install
-```
-
-### 5. Configure the backend
-
-Create `server/.env`:
-
-```env
-DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/rvpn"
-JWT_SECRET="your_long_random_secret"
-PORT=3000
-CLIENT_URL="http://localhost:5173"
-```
-
-Replace the database credentials and JWT secret with your own values.
-
-### 6. Generate Prisma Client
-
-```bash
-npx prisma generate
-```
-
-### 7. Apply database migrations
-
-```bash
-npx prisma migrate dev
-```
-
-### 8. Start the backend
-
-```bash
+# 4. запуск frontend + backend
 npm run dev
 ```
 
-The backend will be available at:
+Для облачной БД (Supabase) в `server/.env` не указывай `DB_SSL=false`: SSL включён по умолчанию.
 
-```text
-http://localhost:3000
-```
+Frontend: <http://localhost:5173/VPN/> · API: <http://localhost:3000/api/health>
 
-Health check:
+### Переменные окружения
 
-```text
-http://localhost:3000/api/health
-```
+`server/.env`:
 
-### 9. Start the frontend
-
-Open another terminal in the project root:
-
-```bash
-npm run dev
-```
-
-Vite will display the local development URL in the terminal.
-
-## API Overview
-
-All API endpoints use the `/api` prefix.
-
-| Method | Endpoint | Description | Authentication |
-|---|---|---|---|
-| POST | `/auth/register` | Register a user | No |
-| POST | `/auth/login` | Log in | No |
-| GET | `/auth/me` | Get current user | Yes |
-| GET | `/users/me` | Get user profile | Yes |
-| PATCH | `/users/me` | Update user profile | Yes |
-| GET | `/balance` | Get account balance | Yes |
-| GET | `/balance/transactions` | Get transaction history | Yes |
-| POST | `/balance/top-up` | Demo balance top-up | Yes |
-| POST | `/subscriptions/reservations` | Create subscription reservation | Yes |
-| POST | `/subscriptions/reservations/:reservationId/confirm` | Confirm reservation | Yes |
-| GET | `/subscriptions/reservations` | Get reservations | Yes |
-| POST | `/subscriptions/reservations/:reservationId/cancel` | Cancel reservation | Yes |
-
-Protected endpoints require a JWT token in the `Authorization` header:
-
-```text
-Authorization: Bearer YOUR_TOKEN
-```
-
-## Subscription Plans
-
-| Plan | Duration | Price |
-|---|---:|---:|
-| Monthly | 30 days | 299 RUB |
-| Quarterly | 90 days | 499 RUB |
-| Yearly | 365 days | 1,699 RUB |
-
-All monetary values are stored on the backend in kopecks to avoid floating-point precision issues.
-
-The subscription flow uses balance reservations:
-1. A reservation is created.
-2. The required amount is frozen.
-3. The reservation is confirmed or cancelled.
-4. On confirmation, the amount is deducted and a subscription is created.
-5. Pending reservations expire after 15 minutes.
-
-## Available Scripts
-
-### Frontend
-
-| Command | Description |
+| Переменная | Описание |
 |---|---|
-| `npm run dev` | Start Vite development server |
-| `npm run build` | Build frontend for production |
-| `npm run lint` | Run ESLint |
-| `npm run deploy` | Deploy frontend to GitHub Pages |
+| `DIRECT_URL` | строка подключения к PostgreSQL |
+| `DB_SSL` | `false` для локальной БД; по умолчанию SSL включён |
+| `JWT_SECRET` | секрет подписи токенов, минимум 32 символа |
+| `JWT_EXPIRES_IN` | срок жизни токена, например `7d` |
+| `CLIENT_URL` | origin фронтенда для CORS |
+| `PORT` | порт API |
 
-### Backend
+`.env.local` во frontend: `VITE_API_URL=http://localhost:3000/api`
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start backend in watch mode |
-| `npm run build` | Compile TypeScript |
-| `npm start` | Start compiled backend |
-| `npm run prisma:generate` | Generate Prisma Client |
-| `npm run prisma:migrate` | Run database migrations |
-| `npm run prisma:studio` | Open Prisma Studio |
+## API
 
-## Security Notes
+| Метод | Путь | Описание |
+|---|---|---|
+| POST | `/api/auth/register`, `/api/auth/login` | регистрация, вход |
+| GET | `/api/auth/me` | текущий пользователь |
+| GET, PATCH | `/api/users/me` | профиль |
+| GET | `/api/balance` | баланс |
+| GET | `/api/balance/transactions` | история операций |
+| POST | `/api/balance/top-up` | пополнение (с idempotency-ключом) |
+| POST | `/api/subscriptions/reservations` | создать резервацию |
+| GET | `/api/subscriptions/reservations` | список резерваций |
+| POST | `/api/subscriptions/reservations/:id/confirm` | подтвердить и оплатить |
+| POST | `/api/subscriptions/reservations/:id/cancel` | отменить |
+| POST | `/api/subscriptions/:id/refund` | вернуть деньги за подписку |
+| GET | `/api/subscriptions/vpn-keys` | VPN-ключи |
+| POST | `/api/subscriptions/vpn-keys/:id/regenerate` | перегенерировать ключ |
+| GET | `/api/health`, `/api/health/db` | проверка сервера и БД |
 
-- Never commit `.env` files or database credentials.
-- Use a strong, unique JWT secret.
-- Passwords are hashed with bcrypt.
-- Protected API routes require authentication.
-- Balance operations are handled on the backend.
-- Demo top-ups do not process real payments.
+## Структура
 
-## License
-
-This project is currently under development. No license has been specified yet.
+```
+src/                      frontend: pages, components, context, api
+server/src/modules/       auth, users, balance, subscriptions (routes, controller, schemas)
+server/prisma/            schema.prisma и миграции
+```
