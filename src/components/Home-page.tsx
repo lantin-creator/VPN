@@ -56,8 +56,6 @@ const HomePageContent = (): ReactElement => {
                 </div>
 
                 <Btn />
-
-                <div className="Foto-background"></div>
             </div>
 
             <div className="Advantages">

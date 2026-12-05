@@ -1,56 +1,52 @@
-a{
+:root {
+    --home-gutter: clamp(16px, 9vw, 172px);
+}
+
+a {
     text-decoration: none;
     color: white;
 }
-* body{
-    margin: 0;
-    padding: 0;
-}
-.body{
-    background: var(--page-bg);
-    color: var(--text-primary);
+
+.footer {
+    grid-area: header;
     position: relative;
-    width: 100%;
-    height: 952px;
-}
-.footer{
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 10%;
-    background-color: var(--page-ft);
     display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 95px;
+    padding: 14px clamp(16px, 4vw, 80px) 14px clamp(16px, 10vw, 192px);
+    box-sizing: border-box;
+    background-color: var(--page-ft);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
-.logo{
-    position: absolute;
-    width: 3.5%;
-    height: 70%;
+
+.logo {
+    flex: 0 0 auto;
+    width: clamp(44px, 3.5vw, 66px);
+    height: clamp(44px, 3.5vw, 66px);
     background-color: black;
-    top: 13%;
-    left: 10%;
 }
-.Name-logo{
-    position: absolute;
-    top: -10%;
-    left: 14%;
+
+.Name-logo {
     color: rgba(17, 54, 177, 1);
     font-size: 20px;
 }
-.conected{
-    position: absolute;
-    top: 33%;
-    left: 84%;
-    color: black;
-    font-size: 25px;
+
+.Name-logo h1 {
+    margin: 0;
+    font-size: 2em;
+    line-height: 1;
 }
+
+.conected {
+    display: none;
+}
+
 .entrance {
-    position: absolute;
-    top: 13%;
-    left: 92.3%;
-    width: 3.5%;
-    height: 70%;
+    flex: 0 0 auto;
+    margin-left: auto;
+    width: clamp(48px, 3.5vw, 66px);
+    height: clamp(48px, 3.5vw, 66px);
     z-index: 1000;
 }
 
@@ -66,660 +62,563 @@ a{
     border-radius: 50%;
     font-size: 7px;
 }
-.RVPN-text{
-    position: absolute;
-    top: 30%;
-    left: 9%;
-    font-size: 40px;
+
+.entrance h1 {
+    margin: 0;
+    font-size: 2em;
+    line-height: 1;
+}
+
+.body {
+    position: relative;
+    width: 100%;
+    min-height: min(952px, 100vh);
+    display: grid;
+    grid-template-columns:
+        var(--home-gutter)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1.4fr);
+    grid-template-areas:
+        "header header header header"
+        ".      title  title  photo"
+        ".      service service photo"
+        ".      sub    design photo";
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: clamp(12px, 1.5vw, 28px);
+    padding-bottom: clamp(32px, 5vw, 80px);
+    box-sizing: border-box;
+    background: var(--page-bg);
+    color: var(--text-primary);
+}
+
+.RVPN-text {
+    grid-area: title;
+    align-self: end;
+    padding-top: clamp(40px, 8vw, 150px);
+    font-size: clamp(24px, 2.1vw, 40px);
     font-weight: bolder;
     color: var(--text-primary);
 }
-.ten-seconds{
+
+.ten-seconds {
     color: rgb(8, 56, 213, 1);
     padding-left: 15px;
 }
-.Our-service{
-    position: absolute;
-    top: 42%;
-    left: 9%;
-    font-size: 40px;
+
+.Our-service {
+    grid-area: service;
+    margin-top: clamp(12px, 1.2vw, 22px);
+    font-size: clamp(24px, 2.1vw, 40px);
     font-weight: bolder;
     color: var(--text-primary);
 }
-.favorable-price{
+
+.favorable-price {
     color: rgb(8, 56, 213, 1);
+    margin-left: 0.3em;
 }
-.Subscribebtn{
-    position: absolute;
-    top: 65%;
-    left: 9%;
-    width: 17%;
-    height: 9%;
+
+.Subscribebtn,
+.Design {
+    justify-self: start;
+    min-width: clamp(200px, 17vw, 326px);
+    min-height: clamp(56px, 4.5vw, 86px);
+    margin-top: clamp(24px, 4vw, 75px);
+    padding: 12px 24px;
+    box-sizing: border-box;
     border-radius: 50px;
+    box-shadow: 0 8px 12px rgba(17, 54, 177, 0.25);
+    cursor: pointer;
+    font-size: clamp(16px, 1.4vw, 27px);
+    font-weight: bolder;
+    height: 100px;
+}
+
+.Subscribebtn {
+    grid-area: sub;
     border: 1px solid var(--button-secondary-border);
     background: var(--button-secondary-bg);
-    box-shadow: 0 8px 12px rgba(17, 54, 177, 0.25);
-    cursor: pointer;
     color: var(--text-primary);
-    font-size: 27px;
-    font-weight: bolder;
-    padding-bottom: 80px;
 }
+
 .Subscribebtn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary);
 }
-.Design{
-    position: absolute;
-    top: 65%;
-    left: 27%;
-    width: 17%;
-    height: 9%;
-    border-radius: 50px;
+
+.Design {
+    grid-area: design;
     border: 1px solid rgba(8, 56, 213, 1);
     background-color: inherit;
-    box-shadow: 0 8px 12px rgba(17, 54, 177, 0.25);
-    cursor: pointer;
-    font-size: 27px;
-    font-weight: bolder;
-    padding-bottom: 80px;
 }
-.Foto-background{
-    position: absolute;
-    top: 25%;
-    left: 45%;
-    width: 55%;
-    height: 55%;
-    background-image: url(assets/7aa7453d6b5930af0ad76ad65419f0a94d2b6888.jpg);
-    background-repeat: no-repeat;
-    background-position: center;
-}
-.Advantages{
+
+.Advantages {
     position: relative;
     width: 100%;
-    height: 952px;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: clamp(48px, 6vw, 100px) clamp(16px, 5vw, 80px);
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2.5vw, 48px);
 }
-.advantages{
-    position: absolute;
-    top: 10%;
-    left: 41.5%;
+
+.advantages {
+    grid-column: 1 / -1;
+    margin-bottom: clamp(8px, 2vw, 40px);
+    text-align: center;
     font-size: 24px;
     color: rgba(8, 56, 213, 1);
     font-weight: bolder;
     text-shadow: 0 4px 4px rgba(8, 56, 213, 0.25);
 }
-.Cross-platform{
-    position: absolute;
-    top: 30%;
-    left: 10%;
-    width: 20%;
-    height: 17%;
+
+.advantages h1,
+.rates–Subheading h1 {
+    margin: 0;
+    font-size: clamp(30px, 2.5vw, 48px);
+}
+
+.Cross-platform,
+.Regions,
+.Speed,
+.TechnicalSupport {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-areas:
+        "icon head"
+        "icon text";
+    column-gap: 16px;
+    row-gap: 6px;
+    align-content: center;
+    align-items: start;
+    min-height: 150px;
+    padding: clamp(16px, 1.8vw, 28px);
+    box-sizing: border-box;
     border-radius: 12px;
     border: 3px solid black;
     background-color: inherit;
     box-shadow: -4px 4px 4px rgba(0, 0, 0, 0.25);
 }
-.Cross-platform-headline{
-    position: absolute;
-    top: 20%;
-    left: 23%;
-    font-size: 22px;
+
+.TechnicalSupport {
+    grid-column: 2;
+}
+
+.Cross-platform-headline,
+.Regions-headline,
+.Speed-headline,
+.TechnicalSupport-headline {
+    grid-area: head;
     font-weight: bolder;
     color: rgba(8, 56, 213, 1);
+    font-size: clamp(20px, 1.4vw, 27px);
 }
-.Cross-platform-icon{
-    position: absolute;
-    top: 35%;
-    left: 5%;
-    height: 48px;
+
+.Cross-platform-headline {
+    font-size: clamp(18px, 1.15vw, 22px);
+}
+
+.Cross-platform-icon,
+.Regions-icon,
+.Speed-icon,
+.TechnicalSupport-icon {
+    grid-area: icon;
+    align-self: center;
     width: 48px;
-    background-image: url(assets/monitor.png);
-}
-.Cross-platform-text{
-    position: absolute;
-    top: 35%;
-    left: 22%;
-    font-size: 20px;
-}
-.Regions{
-    position: absolute;
-    top: 30%;
-    left: 40%;
-    width: 20%;
-    height: 17%;
-    border-radius: 12px;
-    border: 3px solid black;
-    background-color: inherit;
-    box-shadow: -4px 4px 4px rgba(0, 0, 0, 0.25);
-}
-.Regions-headline{
-    position: absolute;
-    top: 20%;
-    left: 25%;
-    font-size: 27px;
-    font-weight: bolder;
-    color: rgba(8, 56, 213, 1);
-}
-.Regions-icon{
-    position: absolute;
-    top: 35%;
-    left: 5%;
     height: 48px;
-    width: 48px;
-    background-image: url(assets/hard-drive.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
 }
-.Regions-text{
-    position: absolute;
-    top: 35%;
-    left: 25%;
-    font-size: 20px;
+
+.Cross-platform-icon {
+    background-image: url(../assets/monitor.png);
 }
-.Speed{
-    position: absolute;
-    top: 30%;
-    left: 70%;
-    width: 20%;
-    height: 17%;
-    border-radius: 12px;
-    border: 3px solid black;
-    background-color: inherit;
-    box-shadow: -4px 4px 4px rgba(0, 0, 0, 0.25);
+
+.Regions-icon {
+    background-image: url(../assets/hard-drive.png);
 }
-.Speed-headline{
-    position: absolute;
-    top: 28%;
-    left: 25%;
-    font-size: 27px;
-    font-weight: bolder;
-    color: rgba(8, 56, 213, 1);
+
+.Speed-icon {
+    background-image: url(../assets/rss.png);
 }
-.Speed-icon{
-    position: absolute;
-    top: 35%;
-    left: 5%;
-    height: 48px;
-    width: 48px;
-    background-image: url(assets/rss.png);
+
+.TechnicalSupport-icon {
+    background-image: url(../assets/smartphone.png);
 }
-.Speed-text{
-    position: absolute;
-    top: 43%;
-    left: 25%;
-    font-size: 20px;
+
+.Cross-platform-text,
+.Regions-text,
+.Speed-text,
+.TechnicalSupport-text {
+    grid-area: text;
+    margin: 0;
+    font-size: clamp(15px, 1.05vw, 20px);
 }
-.TechnicalSupport{
-    position: absolute;
-    top: 60%;
-    left: 40%;
-    width: 20%;
-    height: 13%;
-    border-radius: 12px;
-    border: 3px solid black;
-    background-color: inherit;
-    box-shadow: -4px 4px 4px rgba(0, 0, 0, 0.25);
-}
-.TechnicalSupport-headline{
-    position: absolute;
-    top: 13%;
-    left: 20%;
-    font-size: 27px;
-    font-weight: bolder;
-    color: rgba(8, 56, 213, 1);
-}
-.TechnicalSupport-icon{
-    position: absolute;
-    top: 30%;
-    left: 4%;
-    height: 48px;
-    width: 48px;
-    background-image: url(assets/smartphone.png);
-}
-.TechnicalSupport-text{
-    position: absolute;
-    top: 33%;
-    left: 20%;
-    font-size: 20px;
-}
-.text2{
-    position: absolute;
-    top: 69%;
-    left: 20%;
-    font-size: 20px;
-}
-.TechnicalSupport2{
-    position: absolute;
-    top: 60%;
-    left: 55%;
-    width: 20%;
-    height: 13%;
-    border-radius: 12px;
-    border: 3px solid black;
-    background-color: inherit;
-    box-shadow: -4px 4px 4px rgba(0, 0, 0, 0.25);
-}
-.TechnicalSupport-headline2{
-    position: absolute;
-    top: 13%;
-    left: 20%;
-    font-size: 27px;
-    font-weight: bolder;
-    color: rgba(8, 56, 213, 1);
-}
-.TechnicalSupport-icon2{
-    position: absolute;
-    top: 30%;
-    left: 4%;
-    height: 48px;
-    width: 48px;
-    background-image: url(assets/smartphone.png);
-}
-.TechnicalSupport-text2{
-    position: absolute;
-    top: 33%;
-    left: 20%;
-    font-size: 20px;
-}
-.text22{
-    position: absolute;
-    top: 69%;
-    left: 20%;
-    font-size: 20px;
-}
-#Rates{
+
+#Rates {
     position: relative;
     width: 100%;
-    height: 902px;
+    padding: clamp(32px, 5vw, 80px) clamp(16px, 4vw, 64px) clamp(48px, 7vw, 120px);
+    box-sizing: border-box;
 }
-.rates–Subheading{
-    position: absolute;
-    top: 5%;
-    left: 41.5%;
+
+.rates–Subheading {
+    margin-bottom: clamp(24px, 4vw, 64px);
+    text-align: center;
     font-size: 24px;
     color: rgba(8, 56, 213, 1);
     font-weight: bolder;
 }
-.rates-container{
-    width: 100%;
-    height: 50%;
-    padding-top: 220px;
-    display: flex;
-    flex-direction: row;
+
+.rates-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 3vw, 56px);
+    max-width: 1280px;
+    margin: 0 auto;
 }
-.rates1{
+
+.rates1,
+.rates2,
+.rates3 {
     position: relative;
-    align-items: center;
-    width: 20%;
-    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 451px;
+    padding: clamp(20px, 2vw, 32px) clamp(18px, 1.8vw, 30px) clamp(20px, 2vw, 28px);
+    box-sizing: border-box;
     border: 3px solid rgba(8, 56, 213, 1);
     border-radius: 12px;
     background-color: inherit;
     box-shadow: -4px 4px 4px rgba(8, 56, 213, 0.25);
-    margin-left: 225px;
 }
-.rates1-subheading{
-    position: absolute;
-    top: 10%;
-    left: 10%;
-    font-size: 30px;
+
+.rates1-subheading,
+.rates2-subheading,
+.rates3-subheading {
+    font-size: clamp(22px, 1.6vw, 30px);
     font-weight: bolder;
 }
-.rates1-hr{
-    position: absolute;
-    top: 17%;
-    left: 10%;
-    width: 80%;
-    border: none;
-    height: 2px;
-    background-color: black;
-}
-.text1{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 35% 10% 5%;
-    font-size: 25px;
-    font-weight: bold;
-}
-.AI{
-    font-weight: bolder;
-    color: rgba(177, 131, 31, 1);
-    margin-left: 30px;
-}
-.Guarantee{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-left: 10%;
-    font-size: 23px;
-    font-weight: bold;
-}
-.price{
-    font-size: 25px;
-    font-weight: bolder;
-    padding: 2% 10%;
-}
-.rates2-hr{
-    position: absolute;
-    top: 75%;
-    left: 10%;
-    width: 80%;
-    border: none;
-    height: 2px;
-    background-color: black;
-}
-.btn-Design{
-    position: absolute;
-    top: 80%;
-    left: 13.5%;
-    width: 70%;
-    height: 15%;
-    border: 3px solid rgba(8, 56, 213, 1);
-    font-size: 25px;
-    font-weight: bolder;
-    background-color: inherit;
-    color: rgba(8, 56, 213, 1);
-    border-radius: 50px;
-    cursor: pointer;
-}
-.rates2{
-    position: relative;
-    align-items: center;
-    width: 20%;
-    height: 100%;
-    border: 3px solid rgba(8, 56, 213, 1);
-    border-radius: 12px;
-    background-color: inherit;
-    box-shadow: -4px 4px 4px rgba(8, 56, 213, 0.25);
-    margin-left: 125px;
-}
-.rates2-subheading{
-    position: absolute;
-    top: 10%;
-    left: 10%;
-    font-size: 30px;
-    font-weight: bolder;
+
+.rates2-subheading {
     color: rgba(255, 174, 0, 1);
 }
-.popular{
-    position: absolute;
-    top: 10%;
-    left: 50%;
-    font-size: 30px;
-    font-weight: bolder;
-    color:rgba(255, 174, 0, 1);
-}
-.rates3-hr{
-    position: absolute;
-    top: 17%;
-    left: 10%;
-    width: 80%;
-    border: none;
-    height: 2px;
-    background-color: black;
-}
-.text2{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    position: absolute;
-    top: 30.5%;
-    left: 11%;
-    font-size: 25px;
-    font-weight: bold;
-}
-.AI2{
-    font-weight: bolder;
-    color: rgba(177, 131, 31, 1);
-    margin-left: 30px;
-}
-.Guarantee2{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    position: absolute;
-    top: 41%;
-    left: 11%;
-    font-size: 23px;
-    font-weight: bold;
-}
-.Cross-platform-capability{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    position: absolute;
-    top: 51%;
-    left: 11%;
-    font-size: 23px;
-    font-weight: bold;
-}
-.price2{
-    font-size: 25px;
-    font-weight: bolder;
-    padding: 79.5% 10%;
-   color: rgba(255, 174, 0, 1);
-}
-.rates4-hr{
-    position: absolute;
-    top: 75%;
-    left: 10%;
-    width: 80%;
-    border: none;
-    height: 2px;
-    background-color: black;
-}
-.btn-Design2{
-    position: absolute;
-    top: 80%;
-    left: 13.5%;
-    width: 70%;
-    height: 15%;
-    border: 3px solid rgba(8, 56, 213, 1);
-    font-size: 25px;
-    font-weight: bolder;
-    background-color: inherit;
-    color: rgba(8, 56, 213, 1);
-    border-radius: 50px;
-    cursor: pointer;
-}
-.rates3{
-    position: relative;
-    align-items: center;
-    width: 20%;
-    height: 100%;
-    border: 3px solid rgba(8, 56, 213, 1);
-    border-radius: 12px;
-    background-color: inherit;
-    box-shadow: -4px 4px 4px rgba(8, 56, 213, 0.25);
-    margin-left: 150px;
-}
-.rates3-subheading{
-    position: absolute;
-    top: 10%;
-    left: 10%;
-    font-size: 30px;
-    font-weight: bolder;
+
+.rates3-subheading {
     color: var(--text-primary);
 }
-.popular2{
-    position: absolute;
-    top: 10%;
-    left: 59%;
-    font-size: 30px;
-    font-weight: bolder;
-    color:rgba(255, 174, 0, 1);
-}
-.rates5-hr{
-    position: absolute;
-    top: 17%;
-    left: 10%;
-    width: 80%;
-    border: none;
+
+.rates1-hr,
+.rates3-hr,
+.rates5-hr,
+.rates2-hr,
+.rates4-hr,
+.rates6-hr {
+    flex-shrink: 0;
+    width: 100%;
     height: 2px;
+    margin: 14px 0;
+    border: none;
     background-color: black;
 }
-.text3{
+
+.text1,
+.text2,
+.text3 {
     display: flex;
     align-items: center;
     gap: 10px;
-    position: absolute;
-    top: 30.5%;
-    left: 11%;
-    font-size: 25px;
+    margin-top: 10px;
+    font-size: clamp(18px, 1.3vw, 25px);
     font-weight: bold;
 }
-.AI3{
+
+.AI {
+    margin-left: 30px;
     font-weight: bolder;
     color: rgba(177, 131, 31, 1);
-    margin-left: 30px;
 }
-.Guarantee3{
+
+.Guarantee,
+.Guarantee2,
+.Guarantee3,
+.Cross-platform-capability,
+.Cross-platform-capability2 {
     display: flex;
     align-items: center;
     gap: 10px;
-    position: absolute;
-    top: 41%;
-    left: 11%;
-    font-size: 23px;
+    margin-top: 14px;
+    font-size: clamp(16px, 1.2vw, 23px);
     font-weight: bold;
 }
-.Cross-platform-capability2{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    position: absolute;
-    top: 51%;
-    left: 11%;
-    font-size: 23px;
-    font-weight: bold;
-}
-.price3{
-    font-size: 25px;
+
+.price,
+.price2,
+.price3 {
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: clamp(20px, 1.3vw, 25px);
     font-weight: bolder;
-    padding: 79.5% 10%;
+}
+
+.price2 {
+    color: rgba(255, 174, 0, 1);
+}
+
+.price3 {
     color: var(--text-primary);
 }
-.rates6-hr{
-    position: absolute;
-    top: 75%;
-    left: 10%;
-    width: 80%;
-    border: none;
-    height: 2px;
-    background-color: black;
-}
-.btn-Design3{
-    position: absolute;
-    top: 80%;
-    left: 13.5%;
-    width: 70%;
-    height: 15%;
+
+.btn-Design,
+.btn-Design2,
+.btn-Design3 {
+    align-self: center;
+    width: 82%;
+    padding: 14px 12px;
     border: 3px solid rgba(8, 56, 213, 1);
-    font-size: 25px;
-    font-weight: bolder;
+    border-radius: 50px;
     background-color: inherit;
     color: rgba(8, 56, 213, 1);
-    border-radius: 50px;
+    font-size: clamp(18px, 1.3vw, 25px);
+    font-weight: bolder;
     cursor: pointer;
 }
-#Connection-method{
+
+#Connection-method {
     position: relative;
     width: 100%;
-    height: 900px;
-    display: flex;
+    display: grid;
+    grid-template-columns:
+        var(--home-gutter)
+        repeat(3, minmax(0, 1fr))
+        var(--home-gutter);
+    column-gap: clamp(16px, 3vw, 56px);
 }
-.Connection-method{
-    position: absolute;
-    top: 10%;
-    left: 37%;
+
+.Connection-method {
+    grid-column: 2 / 5;
+    grid-row: 1;
+    padding-top: clamp(48px, 7vw, 110px);
+    text-align: center;
     color: rgba(8, 56, 213, 1);
-    font-size: 45px;
+    font-size: clamp(30px, 2.35vw, 45px);
     font-weight: bolder;
 }
-.Stage1{
-    position: absolute;
-    top: 40%;
-    left: 15%;
+
+.Stage1,
+.Stage2,
+.Stage3 {
+    grid-row: 2;
+    margin-top: clamp(40px, 6vw, 110px);
     color: var(--text-primary);
-    font-size: 30px;
+    font-size: clamp(20px, 1.6vw, 30px);
     font-weight: bolder;
 }
-.Stage1-text{
-    position: absolute;
-    top: 45%;
-    left: 15%;
+
+.Stage1-text,
+.Stage2-text,
+.Stage3-text {
+    grid-row: 3;
+    margin-top: 8px;
     color: var(--text-primary);
-    font-size: 25px;
-    width: 300px;
+    font-size: clamp(16px, 1.3vw, 25px);
 }
-.Stage2{
-    position: absolute;
-    top: 40%;
-    left: 40%;
-    color: var(--text-primary);
-    font-size: 30px;
-    font-weight: bolder;
+
+.Stage1,
+.Stage1-text {
+    grid-column: 2;
 }
-.Stage2-text{
-    position: absolute;
-    top: 45%;
-    left: 40%;
-    color: var(--text-primary);
-    font-size: 25px;
-    width: 450px;
+
+.Stage2,
+.Stage2-text {
+    grid-column: 3;
 }
-.Stage2-text2{
-    position: absolute;
-    top: 47%;
-    left: 40%;
-    color: var(--text-primary);
-    font-size: 25px;
-    width: 450px;
+
+.Stage3,
+.Stage3-text {
+    grid-column: 4;
 }
-.Stage3{
-    position: absolute;
-    top: 40%;
-    left: 70%;
-    color: var(--text-primary);
-    font-size: 30px;
-    font-weight: bolder;
-}
-.Stage3-text{
-    position: absolute;
-    top: 45%;
-    left: 70%;
-    color: var(--text-primary);
-    font-size: 25px;
-    width: 450px;
-}
-.hr{
-    position: absolute;
-    top: 52%;
-    left: 15%;
-    width: 66%;
-    border: none;
+
+.hr {
+    grid-column: 2 / 5;
+    grid-row: 4;
+    width: 100%;
     height: 4px;
+    margin: clamp(32px, 4vw, 64px) 0 0;
+    border: none;
     background-color: var(--text-primary);
 }
-.footer2{
-    position: relative;
+
+.footer2 {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-height: 200px;
+    margin-top: clamp(32px, 6vw, 100px);
+    padding: 32px clamp(16px, 10vw, 192px);
+    box-sizing: border-box;
     background-color: var(--page-ft);
-    width: 100%;
-    height: 200px;
-    margin-top: auto;
 }
-.question{
-    position: absolute;
-    top: 25%;
-    left: 10%;
+
+.question,
+.question2 {
     color: white;
-    font-size: 30px;
+    font-size: clamp(20px, 1.6vw, 30px);
     font-weight: bolder;
 }
-.question2{
-    position: absolute;
-    top: 50%;
-    left: 10%;
-    color: white;
-    font-size: 30px;
-    font-weight: bolder;
+
+@media (max-width: 1100px) {
+    .Advantages {
+        padding-inline: clamp(16px, 4vw, 48px);
+    }
+    .Subscribebtn, .Design{
+        height: 70px;
+    }
+}
+
+@media (max-width: 980px) {
+    .rates-container {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 480px;
+    }
+    .Subscribebtn, .Design{
+        height: 70px;
+    }
+
+    .rates1,
+    .rates2,
+    .rates3 {
+        min-height: 0;
+    }
+
+    .Advantages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .TechnicalSupport {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 860px) {
+    .body {
+        min-height: 0;
+        grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) 20px;
+        grid-template-areas:
+            "header header header header"
+            ".      title  title  ."
+            ".      service service ."
+            ".      sub    design ."
+            ".      photo  photo  .";
+        grid-template-rows: none;
+    }
+
+    .RVPN-text {
+        padding-top: 32px;
+    }
+
+    .Subscribebtn,
+    .Design {
+        justify-self: stretch;
+        min-width: 0;
+        margin-top: 28px;
+    }
+
+    .Foto-background {
+        margin-top: 32px;
+        min-height: clamp(220px, 55vw, 420px);
+    }
+
+    #Connection-method {
+        grid-template-columns: 20px minmax(0, 1fr) 20px;
+        column-gap: 0;
+    }
+
+    .Connection-method,
+    .Stage1,
+    .Stage2,
+    .Stage3,
+    .Stage1-text,
+    .Stage2-text,
+    .Stage3-text,
+    .hr {
+        grid-column: 2;
+        grid-row: auto;
+    }
+
+    .Stage1,
+    .Stage2,
+    .Stage3 {
+        margin-top: 32px;
+    }
+
+    .hr {
+        margin-top: 40px;
+    }
+
+    .footer2 {
+        grid-row: auto;
+        padding-inline: 20px;
+    }
+}
+
+/* ----- до 600px: телефоны ----- */
+@media (max-width: 600px) {
+    .footer {
+        min-height: 72px;
+        padding: 12px 16px;
+    }
+
+    .Name-logo {
+        font-size: 14px;
+    }
+
+    .body {
+        grid-template-columns: 16px minmax(0, 1fr) 16px;
+        grid-template-areas:
+            "header header header"
+            ".      title  ."
+            ".      service ."
+            ".      sub    ."
+            ".      design ."
+            ".      photo  .";
+        column-gap: 0;
+    }
+
+    .Design {
+        margin-top: 16px;
+    }
+
+    .Advantages {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ten-seconds {
+        padding-left: 8px;
+    }
+
+    .AI {
+        margin-left: 12px;
+    }
+
+    .btn-Design,
+    .btn-Design2,
+    .btn-Design3 {
+        width: 100%;
+    }
+
+    #Connection-method {
+        grid-template-columns: 16px minmax(0, 1fr) 16px;
+    }
+
+    .footer2 {
+        padding-inline: 16px;
+    }
 }
